@@ -22,6 +22,7 @@ import { ContactFlow } from "@/components/ContactFlow";
 import { openContactFlow } from "@/lib/contact";
 import { HeroPortrait } from "@/components/HeroPortrait";
 import { GitHubActivity } from "@/components/GitHubActivity";
+import { SecretVisitCounter } from "@/components/SecretVisitCounter";
 import { Recommendations } from "@/components/Recommendations";
 import { TikTokIcon, TelegramIcon, DiscordIcon } from "@/components/SocialLinks";
 import { Instagram, Linkedin } from "lucide-react";
@@ -99,7 +100,11 @@ function HomePage() {
               Software & Mobile Developer
             </div>
             <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
-              I build web & mobile apps <span className="text-primary">that ship.</span>
+              I build web & mobile apps{" "}
+              <span className="text-primary">
+                that ship
+                <SecretVisitCounter />
+              </span>
             </h1>
             <p className="mt-5 max-w-[600px] text-[17px] leading-relaxed text-muted-foreground">
               4th-year BSIT student at NEMSU Cantilan Campus. I build full-stack web applications
