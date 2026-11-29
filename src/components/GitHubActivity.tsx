@@ -2,8 +2,20 @@ import * as React from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 
 const USERNAME = "DaceraJerick";
-// Public contributions API (no token needed): returns the last year of daily counts.
+// Exact data saved at deploy time from GitHub's official API (private contributions included),
+// by scripts/fetch-contributions.mjs. Missing when the deploy had no token.
+const LOCAL = `${import.meta.env.BASE_URL}github-contributions.json`;
+// Fallback: public contributions API (no token needed), which only sees public activity.
 const API = `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`;
+
+async function loadDays(url: string): Promise<Day[]> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(String(r.status));
+  const data = (await r.json()) as { contributions?: Day[] };
+  const days = (data.contributions ?? []).filter((d) => d && d.date);
+  if (!days.length) throw new Error("empty");
+  return days;
+}
 const PROFILE = `https://github.com/${USERNAME}`;
 
 interface Day {
@@ -95,13 +107,9 @@ function useContributions() {
 
   React.useEffect(() => {
     let cancelled = false;
-    fetch(API)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data: { contributions?: Day[] }) => {
-        const days = (data.contributions ?? []).filter((d) => d && d.date);
-        if (cancelled) return;
-        setState(days.length ? { status: "ready", days } : { status: "error" });
-      })
+    loadDays(LOCAL)
+      .catch(() => loadDays(API))
+      .then((days) => !cancelled && setState({ status: "ready", days }))
       .catch(() => !cancelled && setState({ status: "error" }));
     return () => {
       cancelled = true;
@@ -143,7 +151,10 @@ export function GitHubActivity() {
   return (
     <div className="min-w-0 space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat value={stats ? stats.total.toLocaleString() : "—"} label="Contributions this year" />
+        <Stat
+          value={stats ? stats.total.toLocaleString() : "—"}
+          label="Contributions in the last year"
+        />
         <Stat value={stats ? stats.activeDays : "—"} label="Active days" />
         <Stat value={stats ? `${stats.longestStreak}d` : "—"} label="Longest streak" />
         <Stat value={stats ? `${stats.currentStreak}d` : "—"} label="Current streak" />
