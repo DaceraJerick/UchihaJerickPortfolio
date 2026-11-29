@@ -134,11 +134,14 @@ export function ProjectCard({ project }: { project: Project }) {
             {title}
           </Link>
         </h3>
-        <p
-          className={`flex-1 text-sm leading-relaxed text-muted-foreground ${hasDetails ? "mb-4 line-clamp-3" : "mb-6"}`}
-        >
-          {description}
-        </p>
+        {/* The wrapper grows to fill the card; the text itself stays clamped to 3 lines. */}
+        <div className={`flex-1 ${hasDetails ? "mb-4" : "mb-6"}`}>
+          <p
+            className={`text-sm leading-relaxed text-muted-foreground ${hasDetails ? "line-clamp-3" : ""}`}
+          >
+            {description}
+          </p>
+        </div>
 
         {tags.length > 0 && (
           <div className="mb-5 flex flex-wrap gap-1.5">

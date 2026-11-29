@@ -1,7 +1,6 @@
 import { Code2 } from "lucide-react";
 
-import jerickDark from "@/assets/jerick-dark.png";
-import jerickLight from "@/assets/jerick-light.jpg";
+import jerickPhoto from "@/assets/jerick.jpg";
 
 const BADGE_TEXT = "SOFTWARE & MOBILE DEVELOPER • UCHIHA JERICK • ";
 
@@ -50,15 +49,9 @@ export function HeroPortrait() {
         {/* Arched frame */}
         <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border border-primary/40 bg-card">
           <img
-            src={jerickLight}
+            src={jerickPhoto}
             alt="Dacera Jerick"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_30%] dark:opacity-0"
-            loading="eager"
-          />
-          <img
-            src={jerickDark}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[50%_30%] opacity-0 dark:opacity-100"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
             loading="eager"
           />
           {/* Fade into the page at the bottom */}

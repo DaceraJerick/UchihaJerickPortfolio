@@ -158,7 +158,7 @@ export const projects: readonly Project[] = [
       "EAS Update",
     ],
     buildUrl:
-      "https://expo.dev/accounts/uchihajerick/projects/MySocorro/builds/061d6780-0207-42be-989b-1dde61019060",
+      "https://expo.dev/accounts/uchihajerick/projects/MySocorro/builds/35061835-6cd5-4203-b611-3e563351364a",
     buildNote: "Build link may expire.",
     images: ["mysocorro-home-dark.png", "mysocorro-home-light.png"],
     problem:
@@ -180,6 +180,47 @@ export const projects: readonly Project[] = [
         tag: "Integrations",
         text: "Added email OTP with Brevo SMTP and PayMongo payments in test mode.",
       },
+    ],
+  },
+  {
+    slug: "candental",
+    title: "CanDENTAL",
+    category: "Web app",
+    description:
+      "A web-based AI dental health assessment and appointment system for patients and dentists in Cantilan, Surigao del Sur, now serving Uriarte Family Dentistry and GJ Pejero Dental Clinic.",
+    status: "Live",
+    type: "Web app · AI dental health assessment and appointment system",
+    url: "https://candental.vercel.app/",
+    images: ["candental-home.jpg"],
+    tags: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "PostgreSQL",
+      "Row Level Security",
+      "Supabase Realtime",
+      "Edge Functions",
+      "Google Gemini API",
+      "RAG",
+      "PayMongo (test mode)",
+      "Brevo",
+      "Vercel",
+    ],
+    problem:
+      "Patients had to travel or call to book without knowing if a slot was free, which caused long waits and double bookings. Walk-in and booked patients were handled separately, records were on paper or scattered, patients didn't know if their dental problem was urgent, and there was no easy way to follow up multi-visit treatments or collect payments and feedback.",
+    solution:
+      "One web app for appointments, patient records and a simple AI oral health check. Patients book online and pay a down payment, walk-ins check in with a QR code into the same queue, and dentists manage the schedule, notes and follow-ups in one place. Built with the Agile model and evaluated with ISO/IEC 25010 by dentists and patients.",
+    features: [
+      "Browse clinics on a map and book a dentist, date and time, with overlapping times blocked automatically",
+      "Online down payment (PayMongo, test mode) and refunds that follow each clinic's policy",
+      "In-app and email notifications (Brevo)",
+      "AI oral health assessment: describe symptoms and upload a mouth photo, get general advice from Google Gemini",
+      "Dentist-approved content (RAG) keeps AI answers on topic, and a rule-based step suggests visit now, book, or follow care advice",
+      "Advice only, not a diagnosis: the dentist reviews every AI result",
+      "QR code check-in for walk-ins, in one unified queue with booked patients",
+      "Dentist and receptionist dashboard: queue, schedule, clinical notes, follow-ups and multi-visit treatments",
+      "Receipts, clinic information, messages, patient feedback and practice insights",
     ],
   },
   {
