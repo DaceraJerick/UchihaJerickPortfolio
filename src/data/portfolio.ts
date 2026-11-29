@@ -158,7 +158,7 @@ export const projects: readonly Project[] = [
       "EAS Update",
     ],
     buildUrl:
-      "https://expo.dev/accounts/uchihajerick/projects/MySocorro/builds/061d6780-0207-42be-989b-1dde61019060",
+      "https://expo.dev/accounts/uchihajerick/projects/MySocorro/builds/35061835-6cd5-4203-b611-3e563351364a",
     buildNote: "Build link may expire.",
     images: ["mysocorro-home-dark.png", "mysocorro-home-light.png"],
     problem:
