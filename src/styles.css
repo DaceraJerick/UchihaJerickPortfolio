@@ -39,29 +39,29 @@
 
 :root {
   --radius: 0.75rem;
-  /* Light mode palette */
-  --background: oklch(0.99 0.002 240);
-  --foreground: oklch(0.18 0.01 240);
-  --surface: oklch(0.97 0.003 240);
-  --surface-elevated: oklch(1 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.01 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.01 240);
-  --primary: oklch(0.62 0.15 215);
-  --primary-foreground: oklch(0.99 0 0);
-  --cyan-glow: oklch(0.62 0.15 215 / 0.25);
-  --secondary: oklch(0.95 0.005 240);
-  --secondary-foreground: oklch(0.18 0.01 240);
-  --muted: oklch(0.95 0.005 240);
-  --muted-foreground: oklch(0.45 0.01 240);
-  --accent: oklch(0.62 0.15 215);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.18 0.01 240 / 0.1);
-  --input: oklch(0.18 0.01 240 / 0.12);
-  --ring: oklch(0.62 0.15 215);
+  /* Light mode palette: a soft "dark white" instead of pure white, easier on the eyes at night */
+  --background: oklch(0.925 0.006 240);
+  --foreground: oklch(0.2 0.012 240);
+  --surface: oklch(0.9 0.007 240);
+  --surface-elevated: oklch(0.95 0.005 240);
+  --card: oklch(0.95 0.005 240);
+  --card-foreground: oklch(0.2 0.012 240);
+  --popover: oklch(0.95 0.005 240);
+  --popover-foreground: oklch(0.2 0.012 240);
+  --primary: oklch(0.55 0.13 215);
+  --primary-foreground: oklch(0.98 0.003 240);
+  --cyan-glow: oklch(0.55 0.13 215 / 0.22);
+  --secondary: oklch(0.88 0.008 240);
+  --secondary-foreground: oklch(0.2 0.012 240);
+  --muted: oklch(0.88 0.008 240);
+  --muted-foreground: oklch(0.42 0.012 240);
+  --accent: oklch(0.55 0.13 215);
+  --accent-foreground: oklch(0.98 0.003 240);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0.012 240 / 0.13);
+  --input: oklch(0.2 0.012 240 / 0.15);
+  --ring: oklch(0.55 0.13 215);
 }
 
 .dark {

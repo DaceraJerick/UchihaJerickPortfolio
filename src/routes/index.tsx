@@ -17,11 +17,11 @@ import { FadeIn } from "@/components/FadeIn";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { techStack, projects, certifications } from "@/data/portfolio";
-import jerickDark from "@/assets/jerick-dark.png";
-import jerickLight from "@/assets/jerick-light.jpg";
+import jerickPhoto from "@/assets/jerick.jpg";
 import { ContactFlow } from "@/components/ContactFlow";
 import { openContactFlow } from "@/lib/contact";
 import { HeroPortrait } from "@/components/HeroPortrait";
+import { GitHubActivity } from "@/components/GitHubActivity";
 import { Recommendations } from "@/components/Recommendations";
 import { TikTokIcon, TelegramIcon, DiscordIcon } from "@/components/SocialLinks";
 import { Instagram, Linkedin } from "lucide-react";
@@ -72,15 +72,9 @@ function HomePage() {
             <div className="mb-5 flex items-center gap-3">
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border bg-secondary/40">
                 <img
-                  src={jerickLight}
+                  src={jerickPhoto}
                   alt="Dacera Jerick"
-                  className="absolute inset-0 h-full w-full object-cover dark:opacity-0"
-                  loading="eager"
-                />
-                <img
-                  src={jerickDark}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover opacity-0 dark:opacity-100"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
                   loading="eager"
                 />
               </div>
@@ -336,10 +330,26 @@ function HomePage() {
           </div>
         </Section>
 
-        {/* 05 CONTACT */}
+        {/* 05 GITHUB */}
         <Section>
           <FadeIn>
-            <SectionHeading index="05" eyebrow="Contact" title="Let's work" accent="together." />
+            <SectionHeading
+              index="05"
+              eyebrow="GitHub"
+              title="Code I push,"
+              accent="day by day."
+              lead="My contributions on GitHub over the last year."
+            />
+          </FadeIn>
+          <FadeIn delay={60} className="mt-10">
+            <GitHubActivity />
+          </FadeIn>
+        </Section>
+
+        {/* 06 CONTACT */}
+        <Section>
+          <FadeIn>
+            <SectionHeading index="06" eyebrow="Contact" title="Let's work" accent="together." />
           </FadeIn>
           <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
             <FadeIn className="min-w-0">
