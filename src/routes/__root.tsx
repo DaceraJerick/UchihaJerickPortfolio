@@ -4,6 +4,7 @@ import appCss from "../styles.css?url";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
+import { LocationConsent } from "@/components/LocationConsent";
 
 function NotFoundComponent() {
   return (
@@ -72,6 +73,7 @@ function RootComponent() {
       <Outlet />
       <Footer />
       <Analytics />
+      <LocationConsent />
     </>
   );
 }

@@ -1,5 +1,7 @@
 import * as React from "react";
-import { Eye, X } from "lucide-react";
+import { Eye, MapPin, X } from "lucide-react";
+
+import { fetchTopPlaces, type PlaceCount } from "@/lib/visitorLocations";
 
 // GoatCounter's public counter API. Needs "Allow adding visitor counts on your website"
 // turned on in the GoatCounter settings.
@@ -26,6 +28,8 @@ async function getCount(params = "") {
 export function SecretVisitCounter() {
   const [open, setOpen] = React.useState(false);
   const [state, setState] = React.useState<State>({ status: "idle" });
+  // Cities that visitors chose to share (null = still loading or unavailable).
+  const [places, setPlaces] = React.useState<PlaceCount[] | null>(null);
   const wrapRef = React.useRef<HTMLSpanElement>(null);
 
   const load = React.useCallback(() => {
@@ -41,6 +45,10 @@ export function SecretVisitCounter() {
         setState({ status: "ready", counts: { total, month, today } }),
       )
       .catch(() => setState({ status: "error" }));
+    setPlaces(null);
+    fetchTopPlaces()
+      .then(setPlaces)
+      .catch(() => setPlaces([]));
   }, []);
 
   const toggle = () => {
@@ -81,7 +89,7 @@ export function SecretVisitCounter() {
         <span
           role="dialog"
           aria-label="Visit count"
-          className="absolute left-0 top-full z-30 mt-2 block w-56 rounded-lg border border-border bg-card p-4 text-left font-sans text-sm leading-normal tracking-normal text-foreground shadow-[0_20px_40px_-12px_rgba(0,0,0,0.5)]"
+          className="absolute left-0 top-full z-30 mt-2 block w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-card p-4 text-left font-sans text-sm leading-normal tracking-normal text-foreground shadow-[0_20px_40px_-12px_rgba(0,0,0,0.5)]"
         >
           <span className="mb-3 flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
@@ -119,6 +127,33 @@ export function SecretVisitCounter() {
           ) : (
             <span className="block text-xs text-muted-foreground">Loading…</span>
           )}
+
+          <span className="mt-4 block border-t border-border pt-3">
+            <span className="mb-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+              <MapPin className="h-3.5 w-3.5" /> Top locations
+            </span>
+            {places === null ? (
+              <span className="block text-xs text-muted-foreground">Loading…</span>
+            ) : places.length === 0 ? (
+              <span className="block text-xs text-muted-foreground">No shared locations yet.</span>
+            ) : (
+              <span className="block space-y-1.5">
+                {places.slice(0, 5).map((p) => (
+                  <span
+                    key={`${p.city}|${p.region}|${p.country}`}
+                    className="flex items-baseline justify-between gap-3"
+                  >
+                    <span className="min-w-0 truncate text-muted-foreground">
+                      {p.city}
+                      {p.region ? `, ${p.region}` : ""}
+                      {p.country !== "Philippines" ? `, ${p.country}` : ""}
+                    </span>
+                    <span className="shrink-0 font-semibold">{p.visits}</span>
+                  </span>
+                ))}
+              </span>
+            )}
+          </span>
         </span>
       )}
     </span>
