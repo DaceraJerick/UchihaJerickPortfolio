@@ -13,13 +13,24 @@ export function Footer() {
           </div>
         </div>
         <div className="flex items-center gap-5 text-xs text-muted-foreground">
-          <Link to="/about" className="hover:text-primary">About</Link>
-          <Link to="/stack" className="hover:text-primary">Stack</Link>
-          <Link to="/projects" className="hover:text-primary">Projects</Link>
-          <Link to="/contact" className="hover:text-primary">Contact</Link>
+          <Link to="/about" className="hover:text-primary">
+            About
+          </Link>
+          <Link to="/stack" className="hover:text-primary">
+            Stack
+          </Link>
+          <Link to="/projects" className="hover:text-primary">
+            Projects
+          </Link>
+          <Link to="/contact" className="hover:text-primary">
+            Contact
+          </Link>
         </div>
         <div className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Jerick.dev
+          <span className="mt-1 block">
+            Visits are counted anonymously. No cookies or personal data.
+          </span>
         </div>
       </div>
     </footer>

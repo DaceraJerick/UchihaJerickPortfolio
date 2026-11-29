@@ -3,6 +3,7 @@ import { Outlet, Link, createRootRoute, HeadContent } from "@tanstack/react-rout
 import appCss from "../styles.css?url";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Analytics } from "@/components/Analytics";
 
 function NotFoundComponent() {
   return (
@@ -70,6 +71,7 @@ function RootComponent() {
       <Header />
       <Outlet />
       <Footer />
+      <Analytics />
     </>
   );
 }
