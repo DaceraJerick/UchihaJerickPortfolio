@@ -39,7 +39,7 @@ function ProjectsPage() {
             />
           </FadeIn>
 
-          <FadeIn delay={80} className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <FadeIn delay={80} className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {projects.map((p) => (
               <ProjectCard key={p.title} project={p} />
             ))}
