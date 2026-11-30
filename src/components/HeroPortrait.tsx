@@ -7,7 +7,7 @@ const BADGE_TEXT = "SOFTWARE & MOBILE DEVELOPER • UCHIHA JERICK • ";
 /** Spinning circular text badge with a code icon in the middle. */
 function SpinBadge() {
   return (
-    <div className="relative h-28 w-28 rounded-full border border-primary/40 bg-background/90 shadow-[0_0_30px_-8px_var(--cyan-glow)] backdrop-blur-sm sm:h-32 sm:w-32">
+    <div className="relative h-24 w-24 rounded-full border border-primary/40 bg-background/90 shadow-[0_0_30px_-8px_var(--cyan-glow)] backdrop-blur-sm sm:h-28 sm:w-28 xl:h-32 xl:w-32">
       <svg
         viewBox="0 0 100 100"
         className="animate-spin-slow absolute inset-0 h-full w-full"
@@ -38,7 +38,7 @@ function Corner({ className }: { className: string }) {
 /** Arched photo frame with an outlined surname and a spinning badge. */
 export function HeroPortrait() {
   return (
-    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
+    <div className="relative mx-auto w-[calc(100%-1.5rem)] max-w-[340px] sm:max-w-[380px]">
       {/* Glow behind the frame */}
       <div
         aria-hidden="true"
@@ -77,7 +77,7 @@ export function HeroPortrait() {
         <Corner className="-bottom-3 -right-3 border-b-2 border-r-2" />
 
         {/* Status chip */}
-        <div className="absolute -left-4 top-1/2 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 px-3 py-1.5 text-[11px] font-semibold shadow-lg backdrop-blur-sm sm:-left-10">
+        <div className="absolute -left-3 top-1/2 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 px-3 py-1.5 text-[11px] font-semibold shadow-lg backdrop-blur-sm sm:-left-10 lg:-left-6 xl:-left-10">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -86,7 +86,7 @@ export function HeroPortrait() {
         </div>
 
         {/* Spinning badge */}
-        <div className="absolute -right-4 top-6 sm:-right-10">
+        <div className="absolute -right-3 top-4 sm:-right-10 sm:top-6 lg:-right-5 xl:-right-10">
           <SpinBadge />
         </div>
       </div>

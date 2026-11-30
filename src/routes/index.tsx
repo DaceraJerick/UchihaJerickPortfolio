@@ -80,13 +80,15 @@ function HomePage() {
                 />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-sm font-semibold">
-                  Dacera Jerick
-                  <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-                    ✓
+                <div className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold">
+                  <span className="inline-flex items-center gap-1.5">
+                    Dacera Jerick
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+                      ✓
+                    </span>
                   </span>
-                  <span className="truncate font-normal text-muted-foreground">
-                    · a.k.a. Uchiha Jerick
+                  <span className="font-normal text-muted-foreground">
+                    <span className="hidden sm:inline">· </span>a.k.a. Uchiha Jerick
                   </span>
                 </div>
                 <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
@@ -286,7 +288,7 @@ function HomePage() {
               action={{ label: "All projects", to: "/projects" }}
             />
           </FadeIn>
-          <FadeIn delay={60} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <FadeIn delay={60} className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {projects.map((p) => (
               <ProjectCard key={p.title} project={p} />
             ))}

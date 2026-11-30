@@ -89,7 +89,7 @@ export function SecretVisitCounter() {
         <span
           role="dialog"
           aria-label="Visit count"
-          className="absolute left-0 top-full z-30 mt-2 block w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-card p-4 text-left font-sans text-sm leading-normal tracking-normal text-foreground shadow-[0_20px_40px_-12px_rgba(0,0,0,0.5)]"
+          className="fixed inset-x-4 top-24 z-50 block sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:z-30 sm:mt-2 sm:w-64 rounded-lg border border-border bg-card p-4 text-left font-sans text-sm leading-normal tracking-normal text-foreground shadow-[0_20px_40px_-12px_rgba(0,0,0,0.5)]"
         >
           <span className="mb-3 flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
