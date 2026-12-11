@@ -173,7 +173,7 @@ export const projects: readonly Project[] = [
         title: "Mobile app demo",
         file: "mysocorro-mobile-demo.mp4",
         poster: "mysocorro-mobile-demo.jpg",
-        orientation: "portrait",
+        orientation: "landscape",
       },
       {
         title: "Desktop admin app demo",
