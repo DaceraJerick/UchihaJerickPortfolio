@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Download, Smartphone } from "lucide-react";
+import { ArrowUpRight, Download, Smartphone, PlayCircle } from "lucide-react";
 
 import type { Project } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
@@ -163,6 +163,18 @@ export function ProjectCard({ project }: { project: Project }) {
               <span>Visit live site</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
+          )}
+
+          {project.videos && project.videos.length > 0 && (
+            <Link
+              to="/projects/$slug"
+              params={{ slug }}
+              hash="demo"
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/20"
+            >
+              <PlayCircle className="h-4 w-4" />
+              Watch demo
+            </Link>
           )}
 
           {hasDetails && <BuildButton project={project} />}

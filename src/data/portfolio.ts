@@ -100,6 +100,13 @@ export interface Project {
   buildNote?: string;
   /** Screenshots: files in public/projects/. The first one is also the card banner. */
   images?: readonly string[];
+  /** Demo videos: files in public/projects/videos/, each with a poster image there. */
+  videos?: readonly {
+    title: string;
+    file: string;
+    poster: string;
+    orientation: "portrait" | "landscape";
+  }[];
   /** Case-study sections on the project page. Each one is shown only when it is filled in. */
   category?: string;
   role?: string;
@@ -161,6 +168,20 @@ export const projects: readonly Project[] = [
       "https://expo.dev/accounts/uchihajerick/projects/MySocorro/builds/35061835-6cd5-4203-b611-3e563351364a",
     buildNote: "Build link may expire.",
     images: ["mysocorro-home-dark.png", "mysocorro-home-light.png"],
+    videos: [
+      {
+        title: "Mobile app demo",
+        file: "mysocorro-mobile-demo.mp4",
+        poster: "mysocorro-mobile-demo.jpg",
+        orientation: "portrait",
+      },
+      {
+        title: "Desktop admin app demo",
+        file: "mysocorro-desktop-demo.mp4",
+        poster: "mysocorro-desktop-demo.jpg",
+        orientation: "landscape",
+      },
+    ],
     problem:
       "Tourists and residents of Bucas Grande Island need one place for tourism spots, ferry information and local businesses, and the LGU offices need a way to manage that information.",
     solution:
