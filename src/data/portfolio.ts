@@ -57,10 +57,22 @@ export const techStack = [
 
 export const certifications = [
   {
-    title: "HTML Fundamentals",
-    issuer: "CodeCred",
-    url: "https://www.codecred.dev/verify/e86d3a21-078f-445b-8cf6-3b4bb8d30139",
-    code: "e86d3a21-078f-445b-8cf6-3b4bb8d30139",
+    title: "Claude Platform 101",
+    issuer: "Anthropic Academy",
+    url: "https://academy.claude.com/verify/f27a572ef543909e0c98c93912cedadd",
+    code: "f27a572ef543909e0c98c93912cedadd",
+  },
+  {
+    title: "Introduction to Claude Tag",
+    issuer: "Anthropic Academy",
+    url: "https://academy.claude.com/verify/30b561b32ecc0a7a84fa37665bb7d304",
+    code: "30b561b32ecc0a7a84fa37665bb7d304",
+  },
+  {
+    title: "Claude Code 101",
+    issuer: "Anthropic Academy",
+    url: "https://academy.claude.com/verify/eb62a533bbc464faeaac240e0ef381fb",
+    code: "eb62a533bbc464faeaac240e0ef381fb",
   },
   {
     title: "Claude 101",
