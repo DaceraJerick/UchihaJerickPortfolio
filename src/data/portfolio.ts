@@ -106,6 +106,10 @@ export interface Project {
     file: string;
     poster: string;
     orientation: "portrait" | "landscape";
+    /** Short line shown on the picker, e.g. who the app is for. */
+    summary?: string;
+    /** Length shown on the picker, e.g. "3:09". */
+    duration?: string;
   }[];
   /** Case-study sections on the project page. Each one is shown only when it is filled in. */
   category?: string;
@@ -170,16 +174,20 @@ export const projects: readonly Project[] = [
     images: ["mysocorro-home-dark.png", "mysocorro-home-light.png"],
     videos: [
       {
-        title: "Mobile app demo",
+        title: "Mobile app",
         file: "mysocorro-mobile-demo.mp4",
         poster: "mysocorro-mobile-demo.jpg",
-        orientation: "portrait",
+        orientation: "landscape",
+        summary: "For tourists and residents: explore, ferry booking and the ISLA chatbot",
+        duration: "3:09",
       },
       {
-        title: "Desktop admin app demo",
+        title: "Desktop admin app",
         file: "mysocorro-desktop-demo.mp4",
         poster: "mysocorro-desktop-demo.jpg",
         orientation: "landscape",
+        summary: "For LGU staff: tourism office, ferry operations and system admin",
+        duration: "2:41",
       },
     ],
     problem:
