@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { DemoVideos } from "@/components/DemoVideos";
 import { FadeIn } from "@/components/FadeIn";
 import {
   BuildButton,
@@ -224,6 +225,8 @@ function ProjectPage() {
             </div>
           )}
         </FadeIn>
+
+        <DemoVideos project={project} />
 
         {chapters.map((c, i) => (
           <Chapter key={c.title} index={String(i + 1).padStart(2, "0")} title={c.title}>
