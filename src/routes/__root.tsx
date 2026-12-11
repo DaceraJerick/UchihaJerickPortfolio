@@ -57,7 +57,7 @@ export const Route = createRootRoute({
       },
       { rel: "icon", type: "image/png", href: `${import.meta.env.BASE_URL}favicon.png` },
       { rel: "shortcut icon", href: `${import.meta.env.BASE_URL}favicon.ico` },
-      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}favicon.png` },
+      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
   }),
   component: RootComponent,
