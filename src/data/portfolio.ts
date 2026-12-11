@@ -221,6 +221,16 @@ export const projects: readonly Project[] = [
     type: "Web app · AI dental health assessment and appointment system",
     url: "https://candental.vercel.app/",
     images: ["candental-home.jpg"],
+    videos: [
+      {
+        title: "CanDENTAL demo",
+        file: "candental-demo.mp4",
+        poster: "candental-demo.jpg",
+        orientation: "landscape",
+        summary: "Booking, AI oral health check, walk-in QR queue and clinic records",
+        duration: "3:59",
+      },
+    ],
     tags: [
       "React",
       "TypeScript",
