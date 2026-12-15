@@ -57,20 +57,26 @@ export const techStack = [
 
 export const certifications = [
   {
+    title: "AI Fluency: Framework and Foundations",
+    issuer: "Claude Academy",
+    url: "https://academy.claude.com/verify/9598cb07a4c4da57378ea3a6c9fe1ff3",
+    code: "9598cb07a4c4da57378ea3a6c9fe1ff3",
+  },
+  {
     title: "Claude Platform 101",
-    issuer: "Anthropic Academy",
+    issuer: "Claude Academy",
     url: "https://academy.claude.com/verify/f27a572ef543909e0c98c93912cedadd",
     code: "f27a572ef543909e0c98c93912cedadd",
   },
   {
     title: "Introduction to Claude Tag",
-    issuer: "Anthropic Academy",
+    issuer: "Claude Academy",
     url: "https://academy.claude.com/verify/30b561b32ecc0a7a84fa37665bb7d304",
     code: "30b561b32ecc0a7a84fa37665bb7d304",
   },
   {
     title: "Claude Code 101",
-    issuer: "Anthropic Academy",
+    issuer: "Claude Academy",
     url: "https://academy.claude.com/verify/eb62a533bbc464faeaac240e0ef381fb",
     code: "eb62a533bbc464faeaac240e0ef381fb",
   },
