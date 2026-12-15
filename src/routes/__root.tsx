@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
 import { LocationConsent } from "@/components/LocationConsent";
+import { MusicPlayerProvider } from "@/components/MusicPlayer";
 
 function NotFoundComponent() {
   return (
@@ -67,13 +68,13 @@ export const Route = createRootRoute({
 function RootComponent() {
   // index.html already provides <html>/<head>/<body>, so only render head tags and the page here.
   return (
-    <>
+    <MusicPlayerProvider>
       <HeadContent />
       <Header />
       <Outlet />
       <Footer />
       <Analytics />
       <LocationConsent />
-    </>
+    </MusicPlayerProvider>
   );
 }

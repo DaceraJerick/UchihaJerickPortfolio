@@ -1,4 +1,6 @@
-import { Code2 } from "lucide-react";
+import { Code2, Music2, Pause } from "lucide-react";
+
+import { useMusic } from "@/components/MusicPlayer";
 
 import jerickPhoto from "@/assets/jerick.jpg";
 
@@ -6,8 +8,15 @@ const BADGE_TEXT = "SOFTWARE & MOBILE DEVELOPER • UCHIHA JERICK • ";
 
 /** Spinning circular text badge with a code icon in the middle. */
 function SpinBadge() {
+  const { open, playing, toggleOpen } = useMusic();
   return (
-    <div className="relative h-24 w-24 rounded-full border border-primary/40 bg-background/90 shadow-[0_0_30px_-8px_var(--cyan-glow)] backdrop-blur-sm sm:h-28 sm:w-28 xl:h-32 xl:w-32">
+    <button
+      type="button"
+      onClick={toggleOpen}
+      aria-label={open ? "Show or hide the music player" : "Play music"}
+      title="Play music"
+      className="group relative block h-24 w-24 cursor-pointer rounded-full border border-primary/40 bg-background/90 shadow-[0_0_30px_-8px_var(--cyan-glow)] backdrop-blur-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:w-28 xl:h-32 xl:w-32"
+    >
       <svg
         viewBox="0 0 100 100"
         className="animate-spin-slow absolute inset-0 h-full w-full"
@@ -23,10 +32,19 @@ function SpinBadge() {
           </textPath>
         </text>
       </svg>
-      <div className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
-        <Code2 className="h-5 w-5" />
-      </div>
-    </div>
+      <span className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        {playing ? (
+          <Pause className="h-5 w-5" fill="currentColor" />
+        ) : open ? (
+          <Music2 className="h-5 w-5" />
+        ) : (
+          <>
+            <Code2 className="h-5 w-5 group-hover:hidden" />
+            <Music2 className="hidden h-5 w-5 group-hover:block" />
+          </>
+        )}
+      </span>
+    </button>
   );
 }
 
