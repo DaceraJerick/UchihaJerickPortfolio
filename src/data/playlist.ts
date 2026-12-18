@@ -1,39 +1,39 @@
 /**
  * Songs for the hidden music player (click the spinning disc on the home page).
- * Songs play through YouTube's embedded player, so no audio files are hosted here.
- * Each song lists YouTube video ids in order of preference: if an upload doesn't allow
- * embedding or is removed, the player falls back to the next id.
+ * Songs play through Spotify's official embed: no ads and no audio files hosted here.
+ * Visitors logged in to Spotify hear full songs; everyone else hears a 30-second preview.
  */
 export interface Song {
   title: string;
   artist: string;
-  videoIds: readonly string[];
+  /** Spotify URI: spotify:track:<id>, or spotify:album:<id> for a one-song single. */
+  spotifyUri: string;
 }
 
 export const playlist: readonly Song[] = [
   {
     title: "Chasing Cars",
     artist: "Snow Patrol",
-    videoIds: ["XaKr98ktoxU", "KKKG0nj0kno"],
+    spotifyUri: "spotify:track:5hnyJvgoWiQUYZttV4wXy6",
   },
   {
     title: "Multo",
     artist: "Cup of Joe",
-    videoIds: ["RXabVesoG4M", "yNFn6pJHmlo", "ZqS2nAhs6a8"],
+    spotifyUri: "spotify:track:4cBm8rv2B5BJWU2pDaHVbF",
   },
   {
     title: "Merry Christmas, Please Don't Call",
     artist: "Bleachers",
-    videoIds: ["QbGt9Tt9BjM", "aMqOtlVwQYM", "wfGy3K8uIrc"],
+    spotifyUri: "spotify:album:4ngrC1or0nXFHjHdRDldhW",
   },
   {
     title: "Merry Christmas, I Miss You",
     artist: "Alex Crichton",
-    videoIds: ["GGhqJGRXNGE", "OnEjJAyqibo", "FTz0b_U2HQs"],
+    spotifyUri: "spotify:track:2GFrDW0pEXpjbNrKvFYI8k",
   },
   {
     title: "If You Could See Me Now",
     artist: "The Script",
-    videoIds: ["ViGWrGc9VTk"],
+    spotifyUri: "spotify:track:4VTL9bM6qaSTsYGVianqzr",
   },
 ];
