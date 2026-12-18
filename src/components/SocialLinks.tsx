@@ -1,5 +1,7 @@
 import { Github, Facebook, Mail, BookOpen, Calendar, Instagram, Linkedin } from "lucide-react";
 
+import { openContactFlow } from "@/lib/contact";
+
 export function TikTokIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
@@ -69,6 +71,7 @@ export function ConnectButtons() {
       </a>
       <button
         type="button"
+        onClick={() => openContactFlow("date")}
         className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40"
       >
         <Calendar className="h-4 w-4" />

@@ -4,6 +4,7 @@ import { MapPin, Mail } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SocialIconRow, ConnectButtons } from "@/components/SocialLinks";
+import { ContactFlow } from "@/components/ContactFlow";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -63,6 +64,18 @@ function ContactPage() {
                 <SocialIconRow />
               </div>
             </div>
+          </FadeIn>
+
+          {/* Scheduling and email form. "Schedule a Call" above opens its date step. */}
+          <FadeIn
+            delay={120}
+            id="contact"
+            className="mt-6 scroll-mt-24 rounded-2xl border border-border bg-card p-6 sm:p-8"
+          >
+            <div className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Schedule a call or send a message
+            </div>
+            <ContactFlow />
           </FadeIn>
         </section>
       </main>
