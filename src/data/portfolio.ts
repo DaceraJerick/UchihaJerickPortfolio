@@ -17,6 +17,7 @@ export const techStack = [
       "Edge Functions",
       "PostgreSQL",
       "Row Level Security",
+      "Firebase",
       "MySQL",
       "Express.js",
       "PHP",
