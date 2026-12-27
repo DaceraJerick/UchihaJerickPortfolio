@@ -32,7 +32,7 @@ export function SectionHeading({
       className={cn("flex flex-col gap-5 md:flex-row md:items-end md:justify-between", className)}
     >
       <div className="min-w-0">
-        <div className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.16em] text-primary">
+        <div className="mb-3 font-mono text-[11.5px] font-bold uppercase tracking-[0.16em] text-primary">
           {index && <span className="tabular-nums">{index} — </span>}
           {eyebrow}
         </div>
@@ -45,7 +45,7 @@ export function SectionHeading({
           )}
         >
           {title}
-          {accent && <span className="text-primary"> {accent}</span>}
+          {accent && <span className="font-serif font-normal italic text-primary"> {accent}</span>}
         </Tag>
         {lead && (
           <p className="mt-4 max-w-[640px] text-[17px] leading-relaxed text-muted-foreground">

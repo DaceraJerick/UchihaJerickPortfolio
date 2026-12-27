@@ -113,7 +113,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const hiddenCount = tags.length - shownTags.length;
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_0_40px_-12px_var(--cyan-glow)]">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_0_40px_-12px_var(--accent-glow)]">
       {hasBanner && <ProjectImage project={project} className="h-24 w-full" />}
 
       <div className="flex flex-1 flex-col p-6">

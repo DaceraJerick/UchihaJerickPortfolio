@@ -68,7 +68,7 @@ export function DemoVideos({ project }: { project: Project }) {
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={`group flex min-w-0 items-center gap-3 rounded-xl border p-2.5 pr-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   selected
-                    ? "border-primary/60 bg-primary/10 shadow-[0_10px_30px_-16px_var(--cyan-glow)]"
+                    ? "border-primary/60 bg-primary/10 shadow-[0_10px_30px_-16px_var(--accent-glow)]"
                     : "border-border bg-card hover:-translate-y-0.5 hover:border-primary/40"
                 }`}
               >
@@ -118,7 +118,7 @@ export function DemoVideos({ project }: { project: Project }) {
         className={portrait ? "mx-auto w-full max-w-[320px]" : "min-w-0"}
       >
         <div
-          className={`overflow-hidden bg-black shadow-[0_30px_60px_-30px_var(--cyan-glow)] ${
+          className={`overflow-hidden bg-black shadow-[0_30px_60px_-30px_var(--accent-glow)] ${
             portrait
               ? "rounded-[2rem] border-[6px] border-secondary"
               : "rounded-xl border border-border"

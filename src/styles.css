@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 
@@ -8,7 +8,9 @@
 
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -34,60 +36,66 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-cyan-glow: var(--cyan-glow);
+  --color-accent-glow: var(--accent-glow);
+  --color-lime: var(--lime);
+  --color-paper: var(--paper);
 }
 
 :root {
   --radius: 0.75rem;
-  /* Light mode palette: a soft "dark white" instead of pure white, easier on the eyes at night */
-  --background: oklch(0.925 0.006 240);
-  --foreground: oklch(0.2 0.012 240);
-  --surface: oklch(0.9 0.007 240);
-  --surface-elevated: oklch(0.95 0.005 240);
-  --card: oklch(0.95 0.005 240);
-  --card-foreground: oklch(0.2 0.012 240);
-  --popover: oklch(0.95 0.005 240);
-  --popover-foreground: oklch(0.2 0.012 240);
-  --primary: oklch(0.55 0.13 215);
-  --primary-foreground: oklch(0.98 0.003 240);
-  --cyan-glow: oklch(0.55 0.13 215 / 0.22);
-  --secondary: oklch(0.88 0.008 240);
-  --secondary-foreground: oklch(0.2 0.012 240);
-  --muted: oklch(0.88 0.008 240);
-  --muted-foreground: oklch(0.42 0.012 240);
-  --accent: oklch(0.55 0.13 215);
-  --accent-foreground: oklch(0.98 0.003 240);
-  --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0.012 240 / 0.13);
-  --input: oklch(0.2 0.012 240 / 0.15);
-  --ring: oklch(0.55 0.13 215);
+  /* Light mode palette: warm cream with darker orange for readable text */
+  --background: #f6f2ea;
+  --foreground: #191613;
+  --surface: #ede7dc;
+  --surface-elevated: #faf8f2;
+  --card: #faf8f2;
+  --card-foreground: #191613;
+  --popover: #faf8f2;
+  --popover-foreground: #191613;
+  --primary: #c94712;
+  --primary-foreground: #faf8f2;
+  --accent-glow: rgb(201 71 18 / 0.2);
+  --lime: #d4f53c;
+  --paper: #faf8f2;
+  --secondary: #e7e0d4;
+  --secondary-foreground: #191613;
+  --muted: #e7e0d4;
+  --muted-foreground: #5c544b;
+  --accent: #c94712;
+  --accent-foreground: #faf8f2;
+  --destructive: #c83228;
+  --destructive-foreground: #faf8f2;
+  --border: rgb(25 22 19 / 0.12);
+  --input: rgb(25 22 19 / 0.15);
+  --ring: #c94712;
 }
 
 .dark {
-  /* Dark mode palette */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --surface: oklch(0.18 0 0);
-  --surface-elevated: oklch(0.21 0 0);
-  --card: oklch(0.18 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.18 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.83 0.14 215);
-  --primary-foreground: oklch(0.145 0 0);
-  --cyan-glow: oklch(0.83 0.14 215 / 0.35);
-  --secondary: oklch(0.24 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.7 0 0);
-  --accent: oklch(0.83 0.14 215);
-  --accent-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 0.08);
-  --input: oklch(1 0 0 / 0.1);
-  --ring: oklch(0.83 0.14 215);
+  /* Dark mode palette: warm near-black with orange accent and lime highlight */
+  --background: #12100e;
+  --foreground: #f5f1ea;
+  --surface: #171411;
+  --surface-elevated: #231f1b;
+  --card: #1c1916;
+  --card-foreground: #f5f1ea;
+  --popover: #1c1916;
+  --popover-foreground: #f5f1ea;
+  --primary: #ff6a2c;
+  --primary-foreground: #12100e;
+  --accent-glow: rgb(255 106 44 / 0.28);
+  --lime: #d4f53c;
+  --paper: #faf8f2;
+  --secondary: #26221e;
+  --secondary-foreground: #f5f1ea;
+  --muted: #24201c;
+  --muted-foreground: #a89f94;
+  --accent: #ff6a2c;
+  --accent-foreground: #12100e;
+  --destructive: #ef5347;
+  --destructive-foreground: #faf8f2;
+  --border: rgb(245 241 234 / 0.1);
+  --input: rgb(245 241 234 / 0.12);
+  --ring: #ff6a2c;
 }
 
 @layer base {
@@ -114,7 +122,7 @@
   }
 
   ::selection {
-    background-color: oklch(0.83 0.14 215 / 0.3);
+    background-color: rgb(255 106 44 / 0.28);
     color: var(--color-foreground);
   }
 }
@@ -122,12 +130,12 @@
 @layer utilities {
   .hero-glow {
     background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.83 0.14 215 / 0.18), transparent 60%),
-      radial-gradient(ellipse 50% 40% at 80% 20%, oklch(0.83 0.14 215 / 0.12), transparent 70%);
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgb(255 106 44 / 0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgb(212 245 60 / 0.08), transparent 70%);
   }
 
-  .text-gradient-cyan {
-    background: linear-gradient(135deg, oklch(0.985 0 0), oklch(0.83 0.14 215));
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--foreground), var(--primary));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -136,17 +144,24 @@
   /* Outlined display text (stroke only, no fill), used as decoration. */
   .text-stroke {
     color: transparent;
-    -webkit-text-stroke: 1px oklch(0.83 0.14 215 / 0.35);
+    -webkit-text-stroke: 1px rgb(255 106 44 / 0.35);
   }
 
-  .glow-cyan {
-    box-shadow: 0 0 24px oklch(0.83 0.14 215 / 0.25);
+  .glow-accent {
+    box-shadow: 0 0 24px var(--accent-glow);
   }
 
   .grid-bg {
     background-image:
-      linear-gradient(oklch(1 0 0 / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(1 0 0 / 0.03) 1px, transparent 1px);
+      linear-gradient(rgb(245 241 234 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(245 241 234 / 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  :root:not(.dark) .grid-bg {
+    background-image:
+      linear-gradient(rgb(25 22 19 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(25 22 19 / 0.05) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 }
@@ -230,5 +245,61 @@
   .fade-in-on-scroll {
     transform: none;
     transition: opacity 0.3s linear;
+  }
+}
+
+/* 3D flip tiles on /stack */
+.flip-card {
+  perspective: 900px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner {
+    transform: none !important;
+    transition: none;
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    transform: none !important;
+    transition: opacity 0.2s ease;
+  }
+
+  .flip-card .flip-card-back {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .flip-card.is-flipped .flip-card-front {
+    opacity: 0;
+  }
+
+  .flip-card.is-flipped .flip-card-back {
+    opacity: 1;
+    pointer-events: auto;
   }
 }

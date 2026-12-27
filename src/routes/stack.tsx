@@ -1,8 +1,9 @@
+import * as React from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { FadeIn } from "@/components/FadeIn";
 import { SectionHeading } from "@/components/SectionHeading";
-import { TechPillGroup } from "@/components/TechPillGroup";
+import { StackLogoGrid } from "@/components/StackLogoGrid";
 import { techStack } from "@/data/portfolio";
 
 export const Route = createFileRoute("/stack")({
@@ -25,9 +26,20 @@ export const Route = createFileRoute("/stack")({
 });
 
 function StackPage() {
+  const [flippedItems, setFlippedItems] = React.useState<Set<string>>(() => new Set());
+
+  const handleToggleItem = (key: string) => {
+    setFlippedItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main className="pt-[72px]">
+      <main className="pt-[88px] sm:pt-[96px]">
         <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-20">
           <FadeIn>
             <SectionHeading
@@ -35,16 +47,18 @@ function StackPage() {
               eyebrow="Tech Stack"
               title="The tools"
               accent="I build with."
-              lead="A categorized look at the languages, frameworks, and platforms I use to ship web, mobile, and desktop apps."
+              lead="A categorized look at the languages, frameworks, and platforms I use to ship web, mobile, and desktop apps. Click, tap, or press Enter on any tile to flip it."
             />
           </FadeIn>
 
-          <FadeIn delay={80} className="mt-12 grid gap-4 sm:grid-cols-2">
+          <FadeIn delay={80} className="mt-12 grid gap-4 md:grid-cols-2">
             {techStack.map((group) => (
-              <TechPillGroup
+              <StackLogoGrid
                 key={group.category}
                 category={group.category}
-                items={[...group.items]}
+                items={group.items}
+                flippedItems={flippedItems}
+                onToggleItem={handleToggleItem}
               />
             ))}
           </FadeIn>

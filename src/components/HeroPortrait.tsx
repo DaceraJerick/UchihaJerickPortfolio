@@ -15,7 +15,7 @@ function SpinBadge() {
       onClick={toggleOpen}
       aria-label={open ? "Show or hide the music player" : "Play music"}
       title="Play music"
-      className="group relative block h-24 w-24 cursor-pointer rounded-full border border-primary/40 bg-background/90 shadow-[0_0_30px_-8px_var(--cyan-glow)] backdrop-blur-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:w-28 xl:h-32 xl:w-32"
+      className="group relative block h-24 w-24 cursor-pointer rounded-full border border-primary/40 bg-background/90 shadow-[0_0_30px_-8px_var(--accent-glow)] backdrop-blur-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-28 sm:w-28 xl:h-32 xl:w-32"
     >
       <svg
         viewBox="0 0 100 100"

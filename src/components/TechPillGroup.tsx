@@ -5,7 +5,7 @@ interface TechPillGroupProps {
 
 export function TechPillGroup({ category, items }: TechPillGroupProps) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_0_30px_-10px_var(--cyan-glow)]">
+    <div className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_0_30px_-10px_var(--accent-glow)]">
       <h3 className="mb-4 text-sm font-medium uppercase tracking-wider text-muted-foreground">
         {category}
       </h3>

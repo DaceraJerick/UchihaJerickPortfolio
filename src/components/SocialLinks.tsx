@@ -50,7 +50,7 @@ export function SocialIconRow() {
           target="_blank"
           rel="noreferrer noopener"
           aria-label={label}
-          className="group flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:glow-cyan"
+          className="group flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:glow-accent"
         >
           <Icon className="h-4.5 w-4.5" />
         </a>
@@ -64,7 +64,7 @@ export function ConnectButtons() {
     <div className="flex flex-wrap gap-3">
       <a
         href="mailto:dacerajerick38@gmail.com"
-        className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary transition-all hover:bg-primary/20 hover:glow-cyan"
+        className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary transition-all hover:bg-primary/20 hover:glow-accent"
       >
         <Mail className="h-4 w-4" />
         Send Email

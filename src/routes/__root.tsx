@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
 import { LocationConsent } from "@/components/LocationConsent";
 import { MusicPlayerProvider } from "@/components/MusicPlayer";
+import { CatAndYarn } from "@/components/CatAndYarn";
 
 function NotFoundComponent() {
   return (
@@ -34,7 +35,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0a0a0a" },
+      { name: "theme-color", content: "#12100E" },
       { title: "Dacera Jerick — Software & Mobile Developer" },
       {
         name: "description",
@@ -75,6 +76,7 @@ function RootComponent() {
       <Footer />
       <Analytics />
       <LocationConsent />
+      <CatAndYarn />
     </MusicPlayerProvider>
   );
 }

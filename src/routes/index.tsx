@@ -9,14 +9,13 @@ import {
   Facebook,
   MapPin,
   GraduationCap,
-  Award,
-  ExternalLink,
 } from "lucide-react";
 
 import { FadeIn } from "@/components/FadeIn";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
-import { techStack, projects, certifications } from "@/data/portfolio";
+import { CertificationCards } from "@/components/CertificationCards";
+import { techStack, projects } from "@/data/portfolio";
 import jerickPhoto from "@/assets/jerick.jpg";
 import { ContactFlow } from "@/components/ContactFlow";
 import { openContactFlow } from "@/lib/contact";
@@ -51,7 +50,7 @@ function Panel({
   return (
     <div
       id={id}
-      className={`min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-[0_16px_36px_-20px_var(--cyan-glow)] ${className}`}
+      className={`min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-[0_16px_36px_-20px_var(--accent-glow)] ${className}`}
     >
       {children}
     </div>
@@ -60,7 +59,7 @@ function Panel({
 
 const pill =
   "group inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5";
-const pillPrimary = `${pill} bg-primary text-primary-foreground hover:shadow-[0_8px_24px_-6px_var(--cyan-glow)]`;
+const pillPrimary = `${pill} bg-primary text-primary-foreground hover:shadow-[0_8px_24px_-6px_var(--accent-glow)]`;
 const pillOutline = `${pill} border border-border text-foreground hover:border-primary/50 hover:text-primary`;
 
 function HomePage() {
@@ -306,27 +305,8 @@ function HomePage() {
             />
           </FadeIn>
           <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
-            <FadeIn className="min-w-0 space-y-2">
-              {certifications.map((cert) => (
-                <a
-                  key={cert.code}
-                  href={cert.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-3 transition-all hover:border-primary/40"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary">
-                    <Award className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
-                      {cert.title}
-                    </div>
-                    <div className="text-xs text-muted-foreground">{cert.issuer}</div>
-                  </div>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
-                </a>
-              ))}
+            <FadeIn className="min-w-0">
+              <CertificationCards />
             </FadeIn>
 
             <FadeIn delay={80} className="min-w-0">

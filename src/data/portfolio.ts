@@ -5,15 +5,13 @@ export const techStack = [
   },
   {
     category: "Mobile",
-    items: ["React Native", "Expo", "EAS Build", "EAS Update"],
+    items: ["React Native", "Expo"],
   },
   {
     category: "Backend",
     items: [
       "Node.js",
       "Supabase",
-      "Supabase Auth",
-      "Supabase Storage",
       "Edge Functions",
       "PostgreSQL",
       "Row Level Security",
@@ -25,16 +23,16 @@ export const techStack = [
     ],
   },
   {
+    category: "Web Development",
+    items: ["NestJS", "FastAPI", "Laravel", "OAuth", "AWS Lambda", "MongoDB"],
+  },
+  {
+    category: "CMS & No-Code",
+    items: ["WordPress", "Strapi", "Bubble", "Webflow", "Microsoft Power Platform", "n8n"],
+  },
+  {
     category: "AI & Machine Learning",
-    items: [
-      "OpenAI",
-      "Anthropic",
-      "Claude Code",
-      "Claude AI",
-      "Codex",
-      "Groq (LLM API)",
-      "AI chatbot integration",
-    ],
+    items: ["OpenAI", "Anthropic", "Claude", "Groq (LLM API)", "AI chatbot integration"],
   },
   {
     category: "Developer Tools",
@@ -48,6 +46,11 @@ export const techStack = [
       "Cursor",
       "Claude Code",
       "Codex",
+      "VS Code",
+      "ESLint",
+      "Prettier",
+      "Webpack",
+      "CI/CD",
     ],
   },
   {

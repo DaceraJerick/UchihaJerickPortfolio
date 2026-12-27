@@ -22,6 +22,9 @@ export function Footer() {
           <Link to="/projects" className="hover:text-primary">
             Projects
           </Link>
+          <Link to="/blog" className="hover:text-primary">
+            Blog
+          </Link>
           <Link to="/contact" className="hover:text-primary">
             Contact
           </Link>

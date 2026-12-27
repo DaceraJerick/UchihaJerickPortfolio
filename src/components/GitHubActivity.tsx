@@ -160,7 +160,7 @@ export function GitHubActivity() {
         <Stat value={stats ? `${stats.currentStreak}d` : "—"} label="Current streak" />
       </div>
 
-      <div className="min-w-0 rounded-lg border border-border bg-card p-4 shadow-[0_16px_36px_-20px_var(--cyan-glow)] sm:p-5">
+      <div className="min-w-0 rounded-lg border border-border bg-card p-4 shadow-[0_16px_36px_-20px_var(--accent-glow)] sm:p-5">
         <div className="mb-4 flex items-center justify-between gap-3">
           <a
             href={PROFILE}

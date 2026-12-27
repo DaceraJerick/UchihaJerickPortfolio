@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "theme";
 
@@ -9,16 +10,16 @@ function applyTheme(theme: "light" | "dark") {
   else root.classList.remove("dark");
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const [theme, setTheme] = React.useState<"light" | "dark">("dark");
 
   React.useEffect(() => {
-    const stored = (typeof window !== "undefined"
-      ? (localStorage.getItem(STORAGE_KEY) as "light" | "dark" | null)
-      : null);
+    const stored =
+      typeof window !== "undefined"
+        ? (localStorage.getItem(STORAGE_KEY) as "light" | "dark" | null)
+        : null;
     const prefersDark =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initial: "light" | "dark" = stored ?? (prefersDark ? "dark" : "light");
     setTheme(initial);
     applyTheme(initial);
@@ -42,7 +43,10 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-foreground transition-all hover:border-primary/40 hover:text-primary"
+      className={cn(
+        "inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#F5F1EA] transition-all hover:border-[#FF6A2C]/60 hover:text-[#FF6A2C]",
+        className,
+      )}
     >
       {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
     </button>

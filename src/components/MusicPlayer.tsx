@@ -51,8 +51,14 @@ interface MusicCtx {
   open: boolean;
   playing: boolean;
   toggleOpen: () => void;
+  pause: () => void;
 }
-const Ctx = React.createContext<MusicCtx>({ open: false, playing: false, toggleOpen: () => {} });
+const Ctx = React.createContext<MusicCtx>({
+  open: false,
+  playing: false,
+  toggleOpen: () => {},
+  pause: () => {},
+});
 export const useMusic = () => React.useContext(Ctx);
 
 /** Animated bars shown next to the song that is playing. */
@@ -85,6 +91,7 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
   const controllerRef = React.useRef<SpotifyController | null>(null);
   const trackRef = React.useRef(0);
   const endedRef = React.useRef(false);
+  const playingRef = React.useRef(false);
 
   const loadTrack = React.useCallback((i: number) => {
     const n = ((i % playlist.length) + playlist.length) % playlist.length;
@@ -119,6 +126,7 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
             c.addListener("ready", () => c.play());
             c.addListener("playback_update", (e) => {
               const { isPaused, position, duration } = e.data;
+              playingRef.current = !isPaused;
               setPlaying(!isPaused);
               // A song (or 30-second preview) finished: play the next one.
               if (isPaused && duration > 0 && position >= duration - 800 && !endedRef.current) {
@@ -139,6 +147,7 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
     controllerRef.current?.destroy();
     controllerRef.current = null;
     if (hostRef.current) hostRef.current.innerHTML = "";
+    playingRef.current = false;
     setPlaying(false);
     setOpen(false);
     setShowList(true);
@@ -153,8 +162,14 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
 
   const togglePlay = () => controllerRef.current?.togglePlay();
 
+  const pause = React.useCallback(() => {
+    if (playingRef.current) {
+      controllerRef.current?.togglePlay();
+    }
+  }, []);
+
   return (
-    <Ctx.Provider value={{ open, playing, toggleOpen }}>
+    <Ctx.Provider value={{ open, playing, toggleOpen, pause }}>
       {children}
       {open && (
         <div
